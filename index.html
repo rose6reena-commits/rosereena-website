@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Reena | روز رينا لتنسيق الورد والهدايا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FBF6F2;
+    --card: #FFFEFD;
+    --ink: #463A50;
+    --ink-soft: #7A6B82;
+    --rose: #B18BC0;
+    --rose-deep: #8C63A0;
+    --gold: #7FA06B;
+    --sage: #8FAE7A;
+    --line: rgba(47,59,42,0.12);
+    --shadow: 0 20px 50px -25px rgba(47,59,42,0.35);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.3;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img,svg{ display:block; max-width:100%; }
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 28px; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:13px; letter-spacing:2px;
+    color:var(--rose-deep); font-weight:700;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:""; width:22px; height:1px; background:var(--rose-deep);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,241,234,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Aref Ruqaa', serif; font-size:26px; font-weight:700;
+  }
+  .logo svg{ width:34px; height:34px; }
+  nav ul{ display:flex; gap:34px; list-style:none; }
+  nav a{
+    font-size:15px; font-weight:500; color:var(--ink-soft);
+    position:relative; padding-bottom:4px;
+    transition:color .25s;
+  }
+  nav a:hover{ color:var(--rose-deep); }
+  nav a::after{
+    content:""; position:absolute; right:0; bottom:0; width:0; height:1px;
+    background:var(--rose-deep); transition:width .25s;
+  }
+  nav a:hover::after{ width:100%; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--rose-deep); color:#fff;
+    padding:12px 24px; border-radius:999px;
+    font-size:14px; font-weight:700;
+    box-shadow:var(--shadow);
+    transition:transform .25s, background .25s;
+    border:none; cursor:pointer;
+  }
+  .btn:hover{ transform:translateY(-2px); background:var(--ink); }
+  .btn.ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--line);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{ background:var(--card); transform:none; border-color:var(--rose-deep); color:var(--rose-deep); }
+
+  .menu-toggle{ display:none; background:none; border:none; font-size:26px; cursor:pointer; color:var(--ink); }
+
+  /* ---------- Cart ---------- */
+  .cart-btn{
+    position:relative; background:var(--card); border:1px solid var(--line);
+    width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink); transition:border-color .25s;
+  }
+  .cart-btn:hover{ border-color:var(--rose); }
+  .cart-btn svg{ width:20px; height:20px; }
+  .cart-count{
+    position:absolute; top:-4px; inset-inline-end:-4px;
+    background:var(--rose-deep); color:#fff; font-size:10.5px; font-weight:700;
+    min-width:18px; height:18px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+    padding:0 4px;
+  }
+
+  .overlay{
+    position:fixed; inset:0; background:rgba(47,39,52,0.4); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .drawer{
+    position:fixed; top:0; bottom:0; inset-inline-end:0; width:min(420px,92vw);
+    background:var(--ivory); z-index:95; box-shadow:var(--shadow);
+    transform:translateX(110%); transition:transform .35s ease;
+    display:flex; flex-direction:column;
+  }
+  [dir="rtl"] .drawer{ transform:translateX(-110%); }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{ font-size:20px; }
+  .drawer-close{ background:none; border:none; font-size:22px; cursor:pointer; color:var(--ink-soft); }
+  .drawer-body{ flex:1; overflow-y:auto; padding:18px 24px; }
+  .drawer-empty{ text-align:center; color:var(--ink-soft); padding:60px 20px; font-size:14.5px; }
+
+  .cart-item{
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-item img{ width:64px; height:64px; border-radius:12px; object-fit:cover; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info h4{ font-size:14px; font-weight:700; margin-bottom:4px; line-height:1.4; }
+  .cart-item-info .price{ color:var(--rose-deep); font-weight:700; font-size:13.5px; }
+  .qty-controls{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-controls button{
+    width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:var(--card);
+    cursor:pointer; font-size:14px; line-height:1; color:var(--ink);
+  }
+  .qty-controls span{ font-size:13.5px; font-weight:700; min-width:16px; text-align:center; }
+  .cart-remove{ background:none; border:none; color:var(--ink-soft); font-size:12.5px; cursor:pointer; margin-inline-start:auto; text-decoration:underline; }
+
+  .drawer-foot{ border-top:1px solid var(--line); padding:20px 24px 26px; }
+  .totals-row{ display:flex; justify-content:space-between; font-size:14px; color:var(--ink-soft); margin-bottom:8px; }
+  .totals-row.grand{ color:var(--ink); font-weight:700; font-size:17px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+  .drawer-foot .btn{ width:100%; justify-content:center; margin-top:14px; }
+
+  /* ---------- Checkout modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(47,39,52,0.5); z-index:100;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--ivory); border-radius:22px; padding:32px; width:min(480px,100%);
+    max-height:88vh; overflow-y:auto; box-shadow:var(--shadow);
+  }
+  .modal-box h3{ font-size:22px; margin-bottom:6px; }
+  .modal-box p.sub{ color:var(--ink-soft); font-size:13.5px; margin-bottom:20px; }
+  .modal-box form{ display:grid; gap:12px; }
+  .modal-summary{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; margin-bottom:16px; font-size:13.5px; color:var(--ink-soft);
+  }
+  .modal-close{ float:left; background:none; border:none; font-size:20px; cursor:pointer; color:var(--ink-soft); }
+  .form-status{ font-size:13.5px; margin-top:10px; text-align:center; }
+  .form-status.ok{ color:#4C7A4C; }
+  .form-status.err{ color:#B14747; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 40px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 62px);
+    margin-bottom:22px;
+  }
+  .hero h1 span{ color:var(--rose-deep); }
+  .hero p.lead{
+    font-size:18px; color:var(--ink-soft); max-width:480px; margin-bottom:32px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .hero-window{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:220px 220px 24px 24px;
+    box-shadow:var(--shadow);
+    aspect-ratio: 4/5;
+    overflow:hidden;
+  }
+  .hero-window img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-window .hero-tag{
+    position:absolute; bottom:22px; inset-inline-start:22px;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(4px);
+    padding:10px 18px; border-radius:14px; box-shadow:var(--shadow);
+    font-size:13px; font-weight:700; color:var(--ink);
+  }
+  .hero-window .hero-tag span{ display:block; color:var(--rose-deep); font-size:14.5px; margin-top:2px; }
+
+  /* ---------- Ribbon divider (signature element) ---------- */
+  .ribbon-divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:16px; margin:0 auto; padding:56px 0;
+    max-width:1160px;
+  }
+  .ribbon-divider .line{ flex:1; height:1px; background:var(--line); }
+  .ribbon-divider svg{ width:64px; height:40px; flex-shrink:0; }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:20px 0 64px; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 48px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,40px); margin-bottom:14px; }
+  .section-head p{ color:var(--ink-soft); font-size:16px; }
+
+  /* ---------- Occasions ---------- */
+  .occasions{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .occasion-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:20px; padding:32px 26px;
+    transition:transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .occasion-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--rose); }
+  .occasion-card .ic{
+    width:46px; height:46px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--ivory); border-radius:50%;
+  }
+  .occasion-card .ic svg{ width:24px; height:24px; }
+  .occasion-card h3{ font-size:20px; margin-bottom:8px; }
+  .occasion-card p{ color:var(--ink-soft); font-size:14.5px; }
+
+  /* ---------- Service strip ---------- */
+  .service-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:26px 30px; margin-bottom:8px; box-shadow:var(--shadow);
+  }
+  .service-item{ display:flex; align-items:flex-start; gap:12px; }
+  .service-item svg{ width:26px; height:26px; color:var(--rose-deep); flex-shrink:0; margin-top:2px; }
+  .service-item strong{ display:block; font-size:15px; margin-bottom:3px; }
+  .service-item span{ font-size:13.5px; color:var(--ink-soft); }
+
+  /* ---------- Category tabs ---------- */
+  .cat-tabs{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:36px;
+  }
+  .cat-tab{
+    border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+    padding:10px 22px; border-radius:999px; font-family:'Tajawal',sans-serif;
+    font-size:14px; font-weight:500; cursor:pointer; transition:all .25s;
+  }
+  .cat-tab:hover{ border-color:var(--rose); color:var(--rose-deep); }
+  .cat-tab.active{ background:var(--rose-deep); color:#fff; border-color:var(--rose-deep); }
+
+  .cat-note{
+    text-align:center; color:var(--rose-deep); font-size:14px; font-weight:700;
+    margin:-16px 0 28px;
+  }
+  .cat-empty{
+    grid-column:1/-1; text-align:center; color:var(--ink-soft); font-size:15px;
+    padding:60px 20px; background:var(--card); border:1px dashed var(--line); border-radius:18px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  .g-card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; transition:transform .3s, box-shadow .3s;
+    display:flex; flex-direction:column;
+  }
+  .g-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .g-thumb{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; position:relative; background:var(--ivory);
+  }
+  .g-thumb svg{ width:100%; height:100%; }
+  .g-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .g-badge{
+    position:absolute; top:10px; inset-inline-start:10px;
+    background:rgba(70,58,80,0.9); color:#fff; font-size:11px; font-weight:700;
+    padding:5px 12px; border-radius:999px;
+  }
+  .g-body{ padding:16px 16px 18px; border-top:1px solid var(--line); flex:1; display:flex; flex-direction:column; }
+  .g-body h3{ font-size:15.5px; margin-bottom:6px; line-height:1.5; font-family:'Tajawal',sans-serif; font-weight:700; color:var(--ink); }
+  .g-body .price{ color:var(--rose-deep); font-weight:700; font-size:15px; }
+  .g-body p.tag{ color:var(--ink-soft); font-size:12px; margin-top:2px; margin-bottom:10px; }
+  .g-order{
+    margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--ink); color:#fff; font-size:12.5px; font-weight:700;
+    padding:9px 14px; border-radius:10px; transition:background .25s;
+  }
+  .g-order:hover{ background:var(--rose-deep); }
+
+  /* ---------- Story / about ---------- */
+  .story{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  .story-art{
+    background:var(--card); border:1px solid var(--line); border-radius:24px;
+    padding:36px; box-shadow:var(--shadow);
+  }
+  .story h2{ font-size:clamp(26px,3.4vw,36px); margin-bottom:18px; }
+  .story p{ color:var(--ink-soft); margin-bottom:16px; font-size:16px; }
+  .story ul{ list-style:none; margin-top:22px; display:grid; gap:12px; }
+  .story ul li{ display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--ink); }
+  .story ul li svg{ width:18px; height:18px; margin-top:3px; flex-shrink:0; color:var(--gold); }
+
+  /* ---------- Add-ons strip ---------- */
+  .addons{
+    background:var(--ink); color:var(--ivory);
+    border-radius:28px; padding:52px 44px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+  }
+  .addons h2{ color:var(--ivory); font-size:clamp(26px,3.2vw,34px); margin-bottom:14px; }
+  .addons p{ color:rgba(251,241,234,0.75); font-size:15.5px; margin-bottom:22px; }
+  .addon-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .addon-tags span{
+    border:1px solid rgba(251,241,234,0.3); border-radius:999px;
+    padding:9px 18px; font-size:13.5px;
+  }
+  .addons-visual{ display:flex; justify-content:center; }
+  .addons-visual svg{ width:220px; height:220px; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .contact-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:38px;
+  }
+  .contact-card h3{ font-size:22px; margin-bottom:18px; }
+  .info-row{ display:flex; gap:14px; align-items:flex-start; margin-bottom:18px; }
+  .info-row svg{ width:20px; height:20px; color:var(--rose-deep); margin-top:3px; flex-shrink:0; }
+  .info-row div span{ display:block; color:var(--ink-soft); font-size:13.5px; margin-bottom:2px; }
+  .info-row div strong{ font-size:15.5px; font-weight:700; }
+
+  form{ display:grid; gap:14px; }
+  form input, form textarea{
+    width:100%; border:1px solid var(--line); background:var(--ivory);
+    border-radius:12px; padding:14px 16px; font-family:'Tajawal',sans-serif;
+    font-size:14.5px; color:var(--ink); resize:none;
+  }
+  form input:focus, form textarea:focus{ outline:2px solid var(--rose); outline-offset:2px; }
+  form button{ margin-top:6px; width:fit-content; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line); padding:34px 0; margin-top:20px;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .footer-inner p{ font-size:13.5px; color:var(--ink-soft); }
+  .foot-links{ display:flex; gap:20px; }
+  .foot-links a{ font-size:13.5px; color:var(--ink-soft); }
+  .foot-links a:hover{ color:var(--rose-deep); }
+
+  /* ---------- Reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-window{ order:-1; max-width:420px; margin:0 auto; }
+    .occasions{ grid-template-columns:repeat(2,1fr); }
+    .gallery{ grid-template-columns:repeat(2,1fr); }
+    .story{ grid-template-columns:1fr; }
+    .story-art{ order:-1; max-width:420px; margin:0 auto; }
+    .addons{ grid-template-columns:1fr; text-align:center; }
+    .addon-tags{ justify-content:center; }
+    .contact-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .menu-toggle{ display:block; }
+  }
+  @media (max-width: 560px){
+    .occasions{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:1fr 1fr; }
+    .nav-inner .btn span.long{ display:none; }
+  }
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+      }
+    });
+  }
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner wrap">
+    <a href="#top" class="logo">
+      <img src="images/logo.png" alt="روز رينا" style="width:44px;height:44px;object-fit:contain;border-radius:50%;">
+      Rose Reena
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#occasions">المناسبات</a></li>
+        <li><a href="#gallery">التنسيقات</a></li>
+        <li><a href="#story">عن المحل</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <a href="https://wa.me/966553469227" target="_blank" rel="noopener" class="btn"><span class="long">اطلب عبر</span> واتساب</a>
+    <button class="cart-btn" id="cartOpenBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/><path d="M2.5 3h2l2.7 12.2a2 2 0 002 1.6h8.1a2 2 0 002-1.6L21 7H6"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Rose Reena · تنسيق ورد وهدايا</div>
+        <h1>ورد يُقال به <span>ما لا يُقال</span></h1>
+        <p class="lead">في روز رينا، نُنسّق الورد الطازج ونغلّف الهدايا بعناية يدوية لكل مناسبة تمرّ بها — من كلمة اعتذار إلى فرحة عرس. توصيل سريع داخل الرياض.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn">اطلب الآن</a>
+          <a href="#gallery" class="btn ghost">تصفح التنسيقات</a>
+        </div>
+      </div>
+
+      <div class="hero-window">
+        <img src="images/hero.jpg" alt="باقة ورد جوري وردي فاخرة من روز رينا">
+        <div class="hero-tag">من أعمالنا<span>باقة ورد جوري فاخرة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon-divider">
+    <div class="line"></div>
+    <svg viewBox="0 0 64 40" fill="none">
+      <path d="M32 8 C22 18 22 28 32 32 C24 26 27 16 40 10" fill="#7FA06B"/>
+      <path d="M32 8 C42 18 42 28 32 32 C40 26 37 16 24 10" fill="#7FA06B"/>
+      <circle cx="32" cy="20" r="5" fill="#B18BC0"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <!-- OCCASIONS -->
+  <section id="occasions">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content:center">لكل مناسبة تنسيقها</div>
+        <h2>ورد بحسب المشاعر</h2>
+        <p>نختار الألوان والزهور بما يليق باللحظة، سواء كانت فرحة أو امتنانًا أو اعتذارًا.</p>
+      </div>
+      <div class="occasions">
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-9C.5 8 2 4 6 4c2.5 0 4.5 1.7 6 4 1.5-2.3 3.5-4 6-4 4 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+          <h3>أعراس وخطوبة</h3>
+          <p>تنسيقات كاملة للقاعة، باقات العروس، وتوزيعات الطاولات.</p>
+        </div>
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><path d="M12 3v6M12 9l4-4M12 9l-4-4M4 21h16M6 21v-6a6 6 0 0112 0v6"/></svg></div>
+          <h3>تخرج ونجاح</h3>
+          <p>باقات مبهجة بألوان زاهية تليق بلحظة الإنجاز.</p>
+        </div>
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>عيد ميلاد</h3>
+          <p>باقات وصناديق هدايا مع إضافات شوكولاتة وبالونات.</p>
+        </div>
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>اعتذار وامتنان</h3>
+          <p>تنسيقات هادئة الألوان، ترافقها بطاقة مكتوبة بخط اليد.</p>
+        </div>
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M3 10l9-6 9 6M12 10v11"/></svg></div>
+          <h3>افتتاح مشاريع</h3>
+          <p>سلال وتنسيقات ضخمة تليق بواجهة المحل أو المكتب الجديد.</p>
+        </div>
+        <div class="occasion-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8C63A0" stroke-width="1.8"><path d="M12 20c4-2 7-5 7-9a5 5 0 00-9-2 5 5 0 00-9 2c0 4 3 7 7 9z"/></svg></div>
+          <h3>تهنئة مولود</h3>
+          <p>باقات ناعمة بألوان البيبي مع إضافات مناسبة للمولود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE STRIP -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="service-strip reveal">
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><strong>مدة التحضير</strong><span>خلال ٦ ساعات من تأكيد الطلب</span></div>
+        </div>
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h13l4 5H3z"/><circle cx="7" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M16 13V7H3v6"/></svg>
+          <div><strong>التوصيل</strong><span>٤٠ ر.س لكل مناطق الرياض</span></div>
+        </div>
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>موقعنا</strong><span>الرياض — حي المرسلات — شارع الملك عبدالله</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / CATALOG -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content:center">تنسيقاتنا المميزة</div>
+        <h2>من كتالوج روز رينا</h2>
+        <p>أكثر من ١٧٠ تصميمًا حقيقيًا من أعمالنا — إذا كان أي تصميم غير متوفر حاليًا، نستبدله تلقائيًا بتصميم آخر بنفس السعر.</p>
+      </div>
+
+      <div class="cat-tabs" id="catTabs">
+        <button class="cat-tab active" data-cat="all">الكل</button>
+        <button class="cat-tab" data-cat="bouquet">باقات</button>
+        <button class="cat-tab" data-cat="vase">فازات</button>
+        <button class="cat-tab" data-cat="box">بوكسات</button>
+        <button class="cat-tab" data-cat="basket">سلال</button>
+        <button class="cat-tab" data-cat="balloon">بالونات</button>
+        <button class="cat-tab" data-cat="gift">هدايا</button>
+        <button class="cat-tab" data-cat="discount">تخفيضات</button>
+        <button class="cat-tab" data-cat="fastdelivery">توصيل سريع</button>
+      </div>
+
+      <div id="catNote"></div>
+
+      <div class="gallery" id="catalogGrid"></div>
+
+      <div style="text-align:center; margin-top:36px;">
+        <button class="btn ghost" id="loadMoreBtn">عرض المزيد</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon-divider">
+    <div class="line"></div>
+    <svg viewBox="0 0 64 40" fill="none">
+      <path d="M32 8 C22 18 22 28 32 32 C24 26 27 16 40 10" fill="#7FA06B"/>
+      <path d="M32 8 C42 18 42 28 32 32 C40 26 37 16 24 10" fill="#7FA06B"/>
+      <circle cx="32" cy="20" r="5" fill="#B18BC0"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story">
+      <div class="story-art reveal" style="display:flex; align-items:center; justify-content:center; padding:0; overflow:hidden;">
+        <img src="images/logo.png" alt="شعار روز رينا" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">حكاية روز رينا</div>
+        <h2>ما بنبيعك ورد... بنبيعك لحظة</h2>
+        <p>في روز رينا، ما تصلك مجرد باقة — تصلك لحظة كاملة اخترنا لها كل تفصيلة: اللون اللي يشبه المناسبة، الرائحة اللي تبقى بالذاكرة، والتغليف اللي يخليك تحس إنه أُعدّ لك أنت بالذات.</p>
+        <p>كل قطعة نلمسها بأيدينا قبل ما توصلك — من اختيار الورد الطازج يوميًا، إلى آخر عقدة بالربطة. لأن الورد اللي يُقال به ما لا يُقال، يستاهل يوصل بنفس العناية اللي قيل فيها.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> ورد طازج يُنتقى يوميًا من أفضل الموردين</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> تنسيق يدوي بالكامل، بلمسة تناسب ذوقك ومناسبتك</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> جاهز خلال ٦ ساعات، وتوصيل لكل أحياء الرياض بـ٤٠ ر.س</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDONS -->
+  <section>
+    <div class="wrap">
+      <div class="addons reveal">
+        <div>
+          <div class="eyebrow" style="color:#A9C79A">إضافات الهدية</div>
+          <h2>أكمل هديتك بلمسة إضافية</h2>
+          <p>أضف إلى باقتك ما يجعلها هدية متكاملة — نغلّف كل شيء معًا في تغليف واحد أنيق.</p>
+          <div class="addon-tags">
+            <span>شوكولاتة فاخرة</span>
+            <span>بالونات هيليوم</span>
+            <span>عطور مختارة</span>
+            <span>بطاقة بخط اليد</span>
+            <span>دباديب</span>
+          </div>
+        </div>
+        <div class="addons-visual">
+          <svg viewBox="0 0 200 200" fill="none">
+            <rect x="40" y="70" width="120" height="100" rx="6" fill="#3E3444" stroke="#7FA06B" stroke-width="2"/>
+            <path d="M40 100h120" stroke="#7FA06B" stroke-width="4"/>
+            <path d="M100 70v100" stroke="#7FA06B" stroke-width="4"/>
+            <path d="M80 70c-10-20 10-30 20-14 10-16 30-6 20 14" fill="#7FA06B"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow" style="justify-content:center">تواصل معنا</div>
+        <h2>جاهزين نجهّز طلبك</h2>
+        <p>راسلنا عبر واتساب أو عبّي النموذج، ونرد عليك خلال دقائق.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>معلومات التواصل</h3>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.902.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.908.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <div><span>واتساب / اتصال</span><strong dir="ltr">055 346 9227</strong></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><span>الموقع</span><strong>الرياض — حي المرسلات — شارع الملك عبدالله</strong></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div><span>أوقات العمل</span><strong>يوميًا ٩ ص – ١١ م</strong></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            <div><span>البريد الإلكتروني</span><strong>info@rosereena-example.sa</strong></div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>أرسل طلبك</h3>
+          <form onsubmit="event.preventDefault(); alert('تم استلام طلبك، سنتواصل معك قريبًا 🌸');">
+            <input type="text" placeholder="الاسم" required>
+            <input type="tel" placeholder="رقم الجوال" required>
+            <input type="text" placeholder="المناسبة (اختياري)">
+            <textarea rows="4" placeholder="تفاصيل الطلب..."></textarea>
+            <button type="submit" class="btn">إرسال الطلب</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Rose Reena · روز رينا لتنسيق الورد والهدايا. جميع الحقوق محفوظة.</p>
+    <div class="foot-links">
+      <a href="#top">الرئيسية</a>
+      <a href="#gallery">التنسيقات</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const WHATSAPP_NUMBER = "966553469227";
+  let products = [];
+  const grid = document.getElementById('catalogGrid');
+  const tabs = document.getElementById('catTabs');
+  const catNote = document.getElementById('catNote');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+  const PAGE_SIZE = 16;
+  let currentCat = 'all';
+  let visibleCount = PAGE_SIZE;
+
+  function imgPath(filename){
+    if (!filename) return '';
+    let f = filename.replace(/^\//, '');
+    return f.startsWith('images/') ? f : `images/products/${f}`;
+  }
+
+  // Find a same-price substitute for an unavailable product
+  function findSubstitute(product) {
+    const candidates = products.filter(p =>
+      p.id !== product.id &&
+      p.price === product.price &&
+      p.available !== false
+    );
+    if (candidates.length === 0) return null;
+    // prefer same category
+    const sameCat = candidates.filter(p => p.category === product.category);
+    const pool = sameCat.length ? sameCat : candidates;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function cardHTML(product) {
+    let display = product;
+    let substituted = false;
+    if (product.available === false) {
+      const sub = findSubstitute(product);
+      if (sub) { display = sub; substituted = true; }
+    }
+    const badge = substituted
+      ? `<span class="g-badge">بديل بنفس السعر</span>`
+      : '';
+    return `
+      <div class="g-card reveal in" data-cat="${product.category}">
+        <div class="g-thumb">
+          <img src="${imgPath(display.image)}" alt="${display.name}" loading="lazy">
+          ${badge}
+        </div>
+        <div class="g-body">
+          <h3>${display.name}</h3>
+          ${substituted ? `<p class="tag">هذا التصميم غير متوفر حاليًا — تم عرض بديل مماثل بنفس السعر</p>` : ''}
+          <p class="price">${display.price} ر.س</p>
+          <button class="g-order" data-add-id="${display.id}" data-add-name="${display.name.replace(/"/g,'&quot;')}" data-add-price="${display.price}" data-add-image="${display.image}">
+            أضف للسلة
+          </button>
+        </div>
+      </div>`;
+  }
+
+  const CAT_LABELS = {
+    balloon: 'بالونات', gift: 'هدايا'
+  };
+
+  function render() {
+    let filtered;
+    let noteHTML = '';
+
+    if (currentCat === 'all') {
+      filtered = products;
+    } else if (currentCat === 'discount') {
+      filtered = products.filter(p => p.price < 150);
+      noteHTML = `<p class="cat-note">أسعار مميزة على تصاميم مختارة أقل من ١٥٠ ر.س 🌸</p>`;
+    } else if (currentCat === 'fastdelivery') {
+      filtered = products;
+      noteHTML = `<p class="cat-note">جميع تصاميمنا مؤهلة للتوصيل السريع خلال ٦ ساعات داخل الرياض 🚚</p>`;
+    } else {
+      filtered = products.filter(p => p.category === currentCat);
+    }
+
+    const slice = filtered.slice(0, visibleCount);
+
+    if (slice.length === 0) {
+      const label = CAT_LABELS[currentCat] || '';
+      grid.innerHTML = `<div class="cat-empty">قسم ${label} قريبًا — بنضيف له تصاميم جديدة عن قريب 🌸</div>`;
+      loadMoreBtn.style.display = 'none';
+      catNote.innerHTML = '';
+      return;
+    }
+
+    catNote.innerHTML = noteHTML;
+    grid.innerHTML = slice.map(cardHTML).join('');
+    loadMoreBtn.style.display = visibleCount >= filtered.length ? 'none' : 'inline-flex';
+  }
+
+  tabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-tab');
+    if (!btn) return;
+    tabs.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    visibleCount = PAGE_SIZE;
+    render();
+  });
+
+  loadMoreBtn.addEventListener('click', () => {
+    visibleCount += PAGE_SIZE;
+    render();
+  });
+
+  window.__imgPath = imgPath;
+
+  fetch('content/products.json')
+    .then(r => r.json())
+    .then(data => {
+      products = (data.items || data || []).map((p, i) => ({ ...p, id: p.id ?? i }));
+      render();
+    })
+    .catch(() => {
+      grid.innerHTML = '<p style="text-align:center;color:var(--ink-soft)">تعذّر تحميل المنتجات حاليًا.</p>';
+    });
+})();
+</script>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const toggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle?.addEventListener('click', ()=>{
+    navUl.style.display = navUl.style.display === 'flex' ? 'none' : 'flex';
+    navUl.style.cssText += 'position:absolute; top:100%; right:0; left:0; background:#FBF6F2; flex-direction:column; padding:20px 28px; gap:18px; border-bottom:1px solid rgba(47,59,42,0.12);';
+  });
+</script>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>سلة الطلب</h3>
+    <button class="drawer-close" id="cartCloseBtn">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="drawer-empty">السلة فارغة حاليًا — أضف تنسيقًا من الكتالوج 🌸</div>
+  </div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="totals-row"><span>المجموع الفرعي</span><span id="sumSubtotal">0 ر.س</span></div>
+    <div class="totals-row"><span>التوصيل</span><span id="sumDelivery">40 ر.س</span></div>
+    <div class="totals-row grand"><span>الإجمالي</span><span id="sumTotal">0 ر.س</span></div>
+    <button class="btn" id="checkoutOpenBtn">إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <h3>بيانات الطلب</h3>
+    <p class="sub">عبّي بياناتك ونتواصل معك لتأكيد الطلب والتوصيل.</p>
+    <div class="modal-summary" id="modalSummary"></div>
+    <form id="checkoutForm">
+      <input type="text" name="الاسم" placeholder="الاسم الكامل" required>
+      <input type="tel" name="رقم الجوال" placeholder="رقم الجوال" required>
+      <input type="text" name="الحي / العنوان" placeholder="الحي أو العنوان بالرياض" required>
+      <textarea name="ملاحظات" rows="3" placeholder="ملاحظات إضافية (وقت التوصيل، بطاقة إهداء...)"></textarea>
+      <button type="submit" class="btn" id="submitOrderBtn">تأكيد الطلب</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ORDER_EMAIL = "rose6reena@gmail.com";
+  const DELIVERY_FEE = 40;
+  let cart = [];
+
+  const cartBtn = document.getElementById('cartOpenBtn');
+  const cartCount = document.getElementById('cartCount');
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('overlay');
+  const cartCloseBtn = document.getElementById('cartCloseBtn');
+  const cartBody = document.getElementById('cartBody');
+  const cartFoot = document.getElementById('cartFoot');
+  const sumSubtotal = document.getElementById('sumSubtotal');
+  const sumTotal = document.getElementById('sumTotal');
+  const checkoutOpenBtn = document.getElementById('checkoutOpenBtn');
+  const checkoutModal = document.getElementById('checkoutModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalSummary = document.getElementById('modalSummary');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const formStatus = document.getElementById('formStatus');
+  const submitOrderBtn = document.getElementById('submitOrderBtn');
+
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  cartBtn.addEventListener('click', openDrawer);
+  cartCloseBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', () => { closeDrawer(); checkoutModal.classList.remove('open'); });
+
+  // Delegate "add to cart" clicks from the catalog grid
+  document.getElementById('catalogGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-id]');
+    if (!btn) return;
+    const id = btn.dataset.addId;
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        id,
+        name: btn.dataset.addName,
+        price: Number(btn.dataset.addPrice),
+        image: btn.dataset.addImage,
+        qty: 1
+      });
+    }
+    renderCart();
+    openDrawer();
+  });
+
+  function renderCart(){
+    const totalQty = cart.reduce((s,i)=>s+i.qty,0);
+    cartCount.textContent = totalQty;
+
+    if (cart.length === 0){
+      cartBody.innerHTML = '<div class="drawer-empty">السلة فارغة حاليًا — أضف تنسيقًا من الكتالوج 🌸</div>';
+      cartFoot.style.display = 'none';
+      return;
+    }
+
+    cartFoot.style.display = 'block';
+    cartBody.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${window.__imgPath ? window.__imgPath(item.image) : 'images/products/'+item.image}" alt="${item.name}">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <div class="price">${item.price} ر.س</div>
+          <div class="qty-controls">
+            <button data-qty-down="${item.id}">−</button>
+            <span>${item.qty}</span>
+            <button data-qty-up="${item.id}">+</button>
+            <button class="cart-remove" data-remove="${item.id}">إزالة</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const subtotal = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+    const total = subtotal + DELIVERY_FEE;
+    sumSubtotal.textContent = subtotal + ' ر.س';
+    sumTotal.textContent = total + ' ر.س';
+  }
+
+  cartBody.addEventListener('click', (e) => {
+    const up = e.target.closest('[data-qty-up]');
+    const down = e.target.closest('[data-qty-down]');
+    const rm = e.target.closest('[data-remove]');
+    if (up){
+      const item = cart.find(i => i.id === up.dataset.qtyUp);
+      if (item) item.qty += 1;
+    } else if (down){
+      const item = cart.find(i => i.id === down.dataset.qtyDown);
+      if (item){ item.qty -= 1; if (item.qty <= 0) cart = cart.filter(i => i !== item); }
+    } else if (rm){
+      cart = cart.filter(i => i.id !== rm.dataset.remove);
+    }
+    renderCart();
+  });
+
+  checkoutOpenBtn.addEventListener('click', () => {
+    const subtotal = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+    const total = subtotal + DELIVERY_FEE;
+    modalSummary.innerHTML = cart.map(i => `${i.name} × ${i.qty} — ${i.price*i.qty} ر.س`).join('<br>') +
+      `<br><br><strong>المجموع الفرعي:</strong> ${subtotal} ر.س<br><strong>التوصيل:</strong> ${DELIVERY_FEE} ر.س<br><strong>الإجمالي:</strong> ${total} ر.س`;
+    checkoutModal.classList.add('open');
+  });
+
+  modalCloseBtn.addEventListener('click', () => checkoutModal.classList.remove('open'));
+
+  checkoutForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formStatus.textContent = '';
+    formStatus.className = 'form-status';
+    submitOrderBtn.disabled = true;
+    submitOrderBtn.textContent = 'جارٍ الإرسال...';
+
+    const fd = new FormData(checkoutForm);
+    const subtotal = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+    const total = subtotal + DELIVERY_FEE;
+    const orderText = cart.map(i => `${i.name} × ${i.qty} = ${i.price*i.qty} ر.س`).join('\n');
+
+    fd.append('تفاصيل الطلب', orderText);
+    fd.append('المجموع الفرعي', subtotal + ' ر.س');
+    fd.append('رسوم التوصيل', DELIVERY_FEE + ' ر.س');
+    fd.append('الإجمالي', total + ' ر.س');
+    fd.append('_subject', 'طلب جديد من موقع روز رينا 🌸');
+    fd.append('_captcha', 'false');
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd
+      });
+      if (!res.ok) throw new Error('failed');
+      formStatus.textContent = 'تم إرسال طلبك بنجاح 🌸 بنتواصل معك قريبًا لتأكيد التوصيل.';
+      formStatus.classList.add('ok');
+      cart = [];
+      renderCart();
+      checkoutForm.reset();
+      setTimeout(() => {
+        checkoutModal.classList.remove('open');
+        closeDrawer();
+        formStatus.textContent = '';
+      }, 2600);
+    } catch (err) {
+      formStatus.textContent = 'صار خطأ بالإرسال، جرّب مرة ثانية أو راسلنا واتساب.';
+      formStatus.classList.add('err');
+    } finally {
+      submitOrderBtn.disabled = false;
+      submitOrderBtn.textContent = 'تأكيد الطلب';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

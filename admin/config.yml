@@ -1,0 +1,36 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/products"
+public_folder: "/images/products"
+
+locale: "ar"
+
+collections:
+  - name: "products"
+    label: "المنتجات"
+    files:
+      - file: "content/products.json"
+        label: "كتالوج المنتجات"
+        name: "catalog"
+        fields:
+          - label: "المنتجات"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}} ر.س"
+            fields:
+              - { label: "اسم المنتج", name: "name", widget: "string" }
+              - { label: "السعر (ر.س)", name: "price", widget: "number", value_type: "int" }
+              - label: "التصنيف"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "باقات", value: "bouquet" }
+                  - { label: "فازات", value: "vase" }
+                  - { label: "بوكسات", value: "box" }
+                  - { label: "سلال", value: "basket" }
+                  - { label: "بالونات", value: "balloon" }
+                  - { label: "هدايا", value: "gift" }
+              - { label: "الصورة", name: "image", widget: "image" }
+              - { label: "متوفر حاليًا؟", name: "available", widget: "boolean", default: true }
