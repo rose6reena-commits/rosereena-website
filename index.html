@@ -704,7 +704,7 @@
   function imgPath(filename){
     if (!filename) return '';
     let f = filename.replace(/^\//, '');
-    return f.startsWith('images/') ? f : `images/products/${f}`;
+    return f;
   }
 
   // Find a same-price substitute for an unavailable product
